@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A little letter for you ♡</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Itim&family=Mali:wght@400;500;600&family=Kanit:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --paper: #fffaf0;
+  --ink: #65564f;
+  --pink: #dca9a5;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  background: #f8e7e2;
+  color: var(--ink);
+  font-family: 'Itim', cursive;
+  overflow-x: hidden;
+}
+
+.scene {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  position: relative;
+}
+
+.heading {
+  text-align: center;
+  margin-bottom: 26px;
+  transition: opacity .5s;
+}
+
+.heading h1 {
+  font-size: clamp(24px, 5vw, 34px);
+  font-weight: 400;
+  margin: 0 0 5px;
+}
+
+.heading p {
+  font-size: 15px;
+  margin: 0;
+  opacity: .7;
+}
+
+/* ENVELOPE */
+
+.envelope-wrap {
+  width: min(340px, 85vw);
+  height: 230px;
+  position: relative;
+  perspective: 900px;
+  transition: opacity .6s, transform .6s;
+}
+
+.envelope {
+  position: absolute;
+  inset: 0;
+  background: #dcae9d;
+  border-radius: 8px;
+  box-shadow: 0 14px 30px #a77d6d33;
+}
+
+.envelope::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #e9bfb0;
+  clip-path: polygon(0 0, 50% 58%, 100% 0);
+  z-index: 3;
+}
+
+.envelope::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #d49f90;
+  clip-path: polygon(0 100%, 50% 48%, 100% 100%);
+  z-index: 4;
+  border-radius: 0 0 8px 8px;
+}
+
+.flap {
+  position: absolute;
+  inset: 0;
+  background: #edc8b9;
+  clip-path: polygon(0 0, 100% 0, 50% 60%);
+  transform-origin: top;
+  transition: transform .8s ease, opacity .4s;
+  z-index: 5;
+}
+
+/* STICKER */
+
+.seal {
+  position: absolute;
+  width: 86px;
+  height: 86px;
+  object-fit: contain;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -30%);
+  transform-origin: 15% 85%;
+  z-index: 8;
+  cursor: pointer;
+  filter: drop-shadow(0 4px 5px #76504b33);
+  transition: transform .8s cubic-bezier(.2,.8,.3,1),
+              opacity .5s ease;
+}
+
+.seal:hover {
+  transform: translate(-50%, -30%) scale(1.08) rotate(-5deg);
+}
+
+/* STICKER PEEL */
+
+.peel {
+  position: absolute;
+  width: 258px;
+  height: 258px;
+  left: calc(50% - 129px);
+  top: calc(50% - 111.8px);
+  z-index: 9;
+  pointer-events: none;
+  transform-origin: 40% 40%;
+  transition: transform .6s cubic-bezier(.4,0,.6,1), opacity .6s ease-in;
+}
+
+.peel.away {
+  opacity: 0;
+  transform: translate(-70px, -90px) rotate(-28deg) scale(1.05);
+}
+
+.pinch {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 10;
+  font-size: 40px;
+  line-height: 1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .2s;
+}
+
+.envelope.open .flap {
+  transform: rotateX(180deg);
+  opacity: 0;
+}
+
+.envelope.open .seal {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.open-hint {
+  text-align: center;
+  margin-top: 24px;
+  font-size: 16px;
+  opacity: .7;
+}
+
+/* LETTER REVEAL */
+
+.reveal {
+  display: none;
+  width: min(920px, 100%);
+  animation: appear .9s ease both;
+}
+
+.reveal.show {
+  display: block;
+}
+
+.letter-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(220px, .8fr);
+  gap: 22px;
+  align-items: center;
+}
+
+/* LETTER PAPER */
+
+.letter {
+  background: var(--paper);
+  padding: clamp(22px, 4vw, 42px);
+  border-radius: 5px;
+  box-shadow: 0 12px 35px #8c62521c;
+  position: relative;
+  transform: rotate(-1deg);
+  border: 1px solid #eadfd0;
+}
+
+.letter::before {
+  content: "✿";
+  position: absolute;
+  top: 12px;
+  right: 18px;
+  font-size: 22px;
+  color: #dca9a5;
+}
+
+.letter h2 {
+  font-size: 25px;
+  font-weight: 400;
+  margin: 0 0 20px;
+  color: #b98579;
+}
+
+.message {
+  font-size: clamp(17px, 2.2vw, 20px);
+  line-height: 1.95;
+  white-space: pre-line;
+}
+
+.signature {
+  text-align: right;
+  margin-top: 22px;
+  font-size: 19px;
+  color: #b98579;
+}
+
+/* GOLDEN HAIR PHOTO */
+
+.photo-card {
+  background: white;
+  padding: 12px 12px 20px;
+  box-shadow: 0 12px 30px #8c62521c;
+  transform: rotate(2deg);
+  max-width: 330px;
+  margin: auto;
+}
+
+.photo-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.photo-caption {
+  text-align: center;
+  margin-top: 12px;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #a77d6d;
+}
+
+.bottom-note {
+  text-align: center;
+  margin-top: 25px;
+  font-size: 15px;
+  opacity: .65;
+}
+
+/* FLOATING DECORATIONS */
+
+.heart {
+  position: fixed;
+  pointer-events: none;
+  z-index: 20;
+  animation: floatUp 1.5s ease-out forwards;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes floatUp {
+  from {
+    opacity: 1;
+    transform: translateY(0) rotate(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-100px) rotate(25deg);
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 650px) {
+  .scene {
+    justify-content: flex-start;
+    padding-top: 7vh;
+    padding-bottom: 30px;
+  }
+
+  .heading {
+    margin-bottom: 22px;
+  }
+
+  .envelope-wrap {
+    height: 210px;
+  }
+
+  .letter-layout {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .letter {
+    transform: rotate(0);
+  }
+
+  .photo-card {
+    width: min(230px, 65vw);
+  }
+
+  .bottom-note {
+    margin-top: 18px;
+  }
+}
+
+@media (max-height: 650px) and (min-width: 651px) {
+  .scene {
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+
+  .heading {
+    margin-bottom: 12px;
+  }
+
+  .envelope-wrap {
+    height: 190px;
+  }
+
+  .letter {
+    padding: 20px 26px;
+  }
+
+  .message {
+    font-size: 17px;
+    line-height: 1.7;
+  }
+}
+
+/* CUTE THEME */
+body {
+  font-family: 'Mali', 'Itim', cursive;
+  color: #6b4a55;
+  background-color: #ffeef2;
+  background-image:
+    linear-gradient(90deg, #ffc9d633 50%, transparent 50%),
+    linear-gradient(#ffc9d633 50%, transparent 50%);
+  background-size: 44px 44px;
+}
+.scene::before, .scene::after {
+  position: fixed;
+  font-size: 40px;
+  pointer-events: none;
+  animation: bob 3s ease-in-out infinite;
+}
+.scene::before { content: "🎀"; top: 6px; left: 8px; font-size: 30px; }
+.scene::after { content: "🧁"; right: 16px; bottom: 16px; animation-delay: -1.5s; }
+@keyframes bob { 50% { translate: 0 -8px; rotate: 8deg; } }
+
+.heading h1 { font-weight: 600; color: #e56f8e; text-shadow: 2px 2px 0 white; }
+.heading p, .open-hint {
+  display: table;
+  margin-inline: auto;
+  background: white;
+  padding: 5px 16px;
+  border-radius: 99px;
+  opacity: 1;
+  box-shadow: 0 3px 0 #f6bfcc;
+}
+.heading p { margin-top: 8px; }
+.open-hint { margin-top: 30px; }
+
+.envelope { background: #ff9fb5; border-radius: 18px; box-shadow: 0 8px 0 #e8849c, 0 18px 30px #c9667f33; }
+.envelope::before { background: #ffc2d1; }
+.envelope::after { background: #ffabbe; border-radius: 0 0 18px 18px; }
+.flap { background: #ffd0db; }
+.seal { animation: wiggle 2s ease-in-out infinite; }
+@keyframes wiggle {
+  0%, 70%, 100% { rotate: 0deg; scale: 1; }
+  76% { rotate: -8deg; scale: 1.07; }
+  84% { rotate: 7deg; scale: 1.07; }
+  92% { rotate: -3deg; }
+}
+
+.letter {
+  border: 3px dashed #ffb3c4;
+  border-radius: 24px;
+  background: #fffdf8;
+  box-shadow: 0 8px 0 #f6bfcc;
+}
+.letter::before { content: "🌷"; }
+.letter h2 { font-weight: 600; color: #e56f8e; }
+.message { font-size: clamp(16px, 2.2vw, 19px); line-height: 34px; background: repeating-linear-gradient(transparent 0 33px, #ffdbe3 33px 34px); }
+.signature { color: #e56f8e; font-weight: 600; }
+
+.photo-card { position: relative; border-radius: 14px; box-shadow: 0 8px 0 #f6bfcc; margin-top: 10px; justify-self: center; }
+.photo-card::before {
+  content: "";
+  position: absolute;
+  width: 90px;
+  height: 24px;
+  left: 50%;
+  top: -12px;
+  translate: -50% 0;
+  rotate: -4deg;
+  background: repeating-linear-gradient(45deg, #ffd66bcc 0 8px, #ffe9abcc 8px 16px);
+}
+.photo-card img { border-radius: 8px; background: #fff4d6; }
+.photo-caption { color: #b0687c; }
+.bottom-note { opacity: 1; color: #e56f8e; font-weight: 600; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<main class="scene">
+
+  <div class="heading" id="heading">
+    <h1>a little something for you ♡</h1>
+    <p>มีจดหมายมาส่ง...</p>
+  </div>
+
+  <div class="envelope-wrap" id="envelopeWrap">
+
+    <div class="envelope" id="envelope">
+
+      <div class="flap"></div>
+
+      <canvas class="peel" id="peel"></canvas>
+      <div class="pinch" id="pinch">🤏🏻</div>
+
+      <img
+        class="seal"
+        id="seal"
+        src="https://i.ibb.co/XZkzHHMN/IMG-6064.png"
+        alt="สติกเกอร์ปิดผนึก"
+        title="แตะเพื่อแกะสติกเกอร์"
+      >
+
+    </div>
+  </div>
+
+  <p class="open-hint" id="hint">
+    แตะที่สติกเกอร์เพื่อเปิดจดหมาย ♡
+  </p>
+
+  <section class="reveal" id="reveal">
+
+    <div class="letter-layout">
+
+      <article class="letter">
+
+        <h2>Dear you, ♡</h2>
+
+        <div class="message">ขอบคุณที่เข้ามาในชีวิตนะ ชาองุ่นอร่อยมาก หลายอย่าง ๆ ดีใจที่มึงได้โต ไม่รู้หรอกว่าควรทำยังไง วันเกิดแล้ว ควรให้อะไรได้บ้าง คงมีแค่กูมั้ง กลับบ้านมาก็ยังเจอกัน มากินเค้ก เป่าเทียน แค่นี้ได้ไหมนะ เออ แล้วก็ กอดกันด้วย ตี๋มานี่มา</div>
+
+        <div class="signature">
+          — from san your boy
+        </div>
+
+      </article>
+
+      <div class="photo-card">
+
+        <img
+          src="https://i.ibb.co/zTNZndnq/Untitled110-20261225004145.png"
+          alt="รูปคนผมสีทอง"
+        >
+
+        <div class="photo-caption">
+          และนี่สันผมสีทอง หายาก รีบดูก่อนโดนลบ
+        </div>
+
+      </div>
+
+    </div>
+
+    <p class="bottom-note">
+      that's all. have a lovely birthday! ♡
+    </p>
+
+  </section>
+
+</main>
+
+<script>
+const seal = document.getElementById('seal');
+const envelope = document.getElementById('envelope');
+const envelopeWrap = document.getElementById('envelopeWrap');
+const peel = document.getElementById('peel');
+const pinch = document.getElementById('pinch');
+
+const hint = document.getElementById('hint');
+const heading = document.getElementById('heading');
+const reveal = document.getElementById('reveal');
+
+let opened = false;
+
+seal.addEventListener('click', () => {
+
+  if (opened) return;
+  opened = true;
+
+  // 1. ลอกสติกเกอร์ แล้ว 2. เปิดฝาซอง
+  peelSticker(() => {
+    envelope.classList.add('open');
+    makeHearts();
+    setTimeout(revealLetter, 600);
+  });
+
+});
+
+function peelSticker(done) {
+
+  if (!seal.complete) {
+    seal.addEventListener('load', () => peelSticker(done), { once: true });
+    seal.addEventListener('error', done, { once: true });
+    return;
+  }
+  if (!seal.naturalWidth) return done();
+
+  const S = seal.offsetWidth;          // ขนาดสติกเกอร์
+  const C = S * 3;                     // พื้นที่วาด เผื่อส่วนที่พับออกไป
+  const dpr = window.devicePixelRatio || 1;
+
+  const makeLayer = (canvas) => {
+    canvas.width = canvas.height = C * dpr;
+    const c = canvas.getContext('2d');
+    c.scale(dpr, dpr);
+    return c;
+  };
+
+  const ctx = makeLayer(peel);
+  const back = document.createElement('canvas');  // ด้านหลังสติกเกอร์
+  const flap = document.createElement('canvas');  // ส่วนที่ลอกขึ้นมา
+  const bctx = makeLayer(back);
+  const fctx = makeLayer(flap);
+
+  // วางรูปแบบ object-fit: contain
+  const k = Math.min(S / seal.naturalWidth, S / seal.naturalHeight);
+  const w = seal.naturalWidth * k;
+  const h = seal.naturalHeight * k;
+  const x = S + (S - w) / 2;
+  const y = S + (S - h) / 2;
+
+  // ลอกจากมุมขวาล่าง ไปซ้ายบน
+  const d = -Math.SQRT1_2;             // ทิศทาง (d, d)
+  const corner = { x: x + w, y: y + h };
+  const total = (w + h) * Math.SQRT1_2;
+
+  // ตัดพื้นที่ตามแนวพับ (ระยะ from ถึง to นับจากมุม)
+  const clipBand = (c, from, to) => {
+    const at = (s, side) => [
+      corner.x + d * s - d * side * C * 2,
+      corner.y + d * s + d * side * C * 2
+    ];
+    c.beginPath();
+    c.moveTo(...at(from, -1));
+    c.lineTo(...at(from, 1));
+    c.lineTo(...at(to, 1));
+    c.lineTo(...at(to, -1));
+    c.closePath();
+    c.clip();
+  };
+
+  function draw(t) {
+    ctx.clearRect(0, 0, C, C);
+
+    // ส่วนที่ยังติดอยู่บนซอง
+    ctx.save();
+    clipBand(ctx, t, C * 2);
+    ctx.shadowColor = '#76504b33';
+    ctx.shadowBlur = 5 * dpr;
+    ctx.shadowOffsetY = 4 * dpr;
+    ctx.drawImage(seal, x, y, w, h);
+    ctx.restore();
+
+    if (t <= 0) return;
+
+    // ด้านหลังสีครีม พร้อมแสงเงาตรงรอยม้วน
+    bctx.globalCompositeOperation = 'source-over';
+    bctx.clearRect(0, 0, C, C);
+    bctx.drawImage(seal, x, y, w, h);
+    bctx.globalCompositeOperation = 'source-in';
+    const px = corner.x + d * t;
+    const py = corner.y + d * t;
+    const g = bctx.createLinearGradient(px, py, px - d * S * .7, py - d * S * .7);
+    g.addColorStop(0, '#c9bcb0');
+    g.addColorStop(.18, '#ffffff');
+    g.addColorStop(.55, '#f4eee6');
+    g.addColorStop(1, '#e6ddd2');
+    bctx.fillStyle = g;
+    bctx.fillRect(0, 0, C, C);
+
+    // สะท้อนส่วนที่ลอกข้ามแนวพับ
+    fctx.clearRect(0, 0, C, C);
+    fctx.save();
+    const shift = 2 * (t + d * (corner.x + corner.y)) * d;
+    fctx.transform(0, -1, -1, 0, shift, shift);
+    clipBand(fctx, -C, t);
+    fctx.drawImage(back, 0, 0, C, C);
+    fctx.restore();
+
+    ctx.save();
+    ctx.shadowColor = '#5a37324d';
+    ctx.shadowBlur = 10 * dpr;
+    ctx.shadowOffsetX = 4 * dpr;
+    ctx.shadowOffsetY = 6 * dpr;
+    ctx.drawImage(flap, 0, 0, C, C);
+    ctx.restore();
+  }
+
+  draw(0);
+  seal.style.visibility = 'hidden';
+  pinch.style.opacity = '1';
+
+  const duration = 1500;
+  let start;
+
+  function frame(now) {
+    start ??= now;
+    const p = Math.min((now - start) / duration, 1);
+    // ค่อย ๆ แงะมุมก่อน แล้วจึงดึงออก
+    const amount = p < .3
+      ? .2 * Math.sin((p / .3) * Math.PI / 2)
+      : .2 + .8 * Math.pow((p - .3) / .7, 2);
+    const t = amount * total;
+    draw(t);
+
+    // นิ้วจับตรงปลายมุมที่ลอก
+    const tipX = corner.x + 2 * t * d;
+    const tipY = corner.y + 2 * t * d;
+    pinch.style.transform =
+      `translate(${peel.offsetLeft + tipX - 6}px, ${peel.offsetTop + tipY - 12}px)`;
+
+    if (p < 1) return requestAnimationFrame(frame);
+
+    pinch.style.opacity = '0';
+    peel.classList.add('away');
+    setTimeout(done, 500);
+  }
+
+  requestAnimationFrame(frame);
+}
+
+function revealLetter() {
+
+  // 3. เผยจดหมาย
+    envelopeWrap.style.opacity = '0';
+    envelopeWrap.style.transform =
+      'translateY(25px) scale(.9)';
+
+    hint.style.opacity = '0';
+    heading.style.opacity = '0';
+
+  setTimeout(() => {
+
+      envelopeWrap.style.display = 'none';
+      hint.style.display = 'none';
+      heading.style.display = 'none';
+
+      reveal.classList.add('show');
+
+  }, 550);
+
+}
+
+function makeHearts() {
+
+  const symbols = ['♡', '✿', '♥', '✧'];
+
+  for (let i = 0; i < 12; i++) {
+
+    const heart = document.createElement('span');
+
+    heart.className = 'heart';
+
+    heart.textContent =
+      symbols[Math.floor(Math.random() * symbols.length)];
+
+    heart.style.left =
+      (20 + Math.random() * 60) + 'vw';
+
+    heart.style.top =
+      (45 + Math.random() * 25) + 'vh';
+
+    heart.style.fontSize =
+      (16 + Math.random() * 18) + 'px';
+
+    heart.style.color = '#d99da4';
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 1600);
+
+  }
+}
+</script>
+
+</body>
+</html>
